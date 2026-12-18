@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For You</title>
+<style>
+*{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 42%,#30202d 0,#130f19 55%,#09080e 100%);display:grid;place-items:center;color:#fff;font-family:Georgia,serif}
+.scene{width:min(100vw,620px);height:100svh;display:grid;place-items:center;perspective:1000px;position:relative}
+.glow{position:absolute;width:78vw;height:78vw;max-width:470px;max-height:470px;border-radius:50%;background:#d987ae22;filter:blur(48px);animation:pulse 4s ease-in-out infinite}
+.bouquet{width:min(94vw,560px);aspect-ratio:1/1.12;position:relative;transform-style:preserve-3d;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 24px 25px #0009)}
+svg{width:100%;height:100%;overflow:visible}
+.petal{transform-box:fill-box;transform-origin:center;stroke:#f7c5d5;stroke-width:1.1}
+.flower{transform-box:fill-box;transform-origin:center;animation:sway 5s ease-in-out infinite}
+.flower:nth-of-type(2n){animation-delay:-2s}.flower:nth-of-type(3n){animation-delay:-3.5s}
+.caption{position:absolute;bottom:7%;font-size:clamp(18px,4vw,25px);letter-spacing:3px;color:#f6dce7;text-shadow:0 2px 12px #f1a4c577;opacity:.9}
+.spark{position:absolute;color:#f8c9df;opacity:0;animation:twinkle 3.6s infinite}
+.s1{top:17%;left:18%}.s2{top:26%;right:13%;animation-delay:1s}.s3{bottom:27%;left:12%;animation-delay:2s}.s4{bottom:30%;right:15%;animation-delay:1.7s}
+@keyframes float{0%,100%{transform:translateY(8px) rotateY(-7deg) rotateZ(-1deg)}50%{transform:translateY(-10px) rotateY(7deg) rotateZ(1deg)}}
+@keyframes sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.6deg)}}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:.9;transform:scale(1.08)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main class="scene" aria-label="A pink flower bouquet">
+<div class="glow"></div>
+<div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✧</div><div class="spark s4">✦</div>
+<div class="bouquet">
+<svg viewBox="0 0 600 680" role="img" aria-label="Pink lilies and roses wrapped in pink paper">
+<defs>
+ <radialGradient id="lily" cx="48%" cy="42%" r="65%"><stop stop-color="#fff5f4"/><stop offset=".48" stop-color="#f7a6c1"/><stop offset="1" stop-color="#c64f83"/></radialGradient>
+ <radialGradient id="rose" cx="45%" cy="38%"><stop stop-color="#f9c6d4"/><stop offset=".55" stop-color="#c65c83"/><stop offset="1" stop-color="#7c294e"/></radialGradient>
+ <linearGradient id="wrap" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f3b6ca"/><stop offset=".5" stop-color="#b97891"/><stop offset="1" stop-color="#e9a9bf"/></linearGradient>
+ <g id="lilyflower">
+  <g class="petal" fill="url(#lily)">
+   <path d="M0 0 C-24 -27 -37 -68 -7 -103 C14 -73 18 -34 0 0Z"/>
+   <path d="M0 0 C-24 -27 -37 -68 -7 -103 C14 -73 18 -34 0 0Z" transform="rotate(60)"/>
+   <path d="M0 0 C-24 -27 -37 -68 -7 -103 C14 -73 18 -34 0 0Z" transform="rotate(120)"/>
+   <path d="M0 0 C-24 -27 -37 -68 -7 -103 C14 -73 18 -34 0 0Z" transform="rotate(180)"/>
+   <path d="M0 0 C-24 -27 -37 -68 -7 -103 C14 -73 18 -34 0 0Z" transform="rotate(240)"/>
+   <path d="M0 0 C-24 -27 -37 -68 -7 -103 C14 -73 18 -34 0 0Z" transform="rotate(300)"/>
+  </g>
+  <circle r="10" fill="#e9b84e"/><g stroke="#e9b84e" stroke-width="2"><path d="M0 0L-30 -35M0 0L28 -42M0 0L-5 -48M0 0L39 -17"/></g>
+  <g fill="#8d365a"><circle cx="-30" cy="-35" r="3"/><circle cx="28" cy="-42" r="3"/><circle cx="-5" cy="-48" r="3"/><circle cx="39" cy="-17" r="3"/></g>
+ </g>
+ <g id="roseflower">
+  <circle r="43" fill="url(#rose)"/>
+  <path d="M-31 -4C-36 -34 5 -48 27 -27C47 -7 22 29 -4 30C-28 31 -43 8 -27 -9C-12 -26 13 -18 17 -4C21 10 1 20 -10 10C-18 2 -8 -8 0 -5" fill="none" stroke="#f8c4d4" stroke-width="8" stroke-linecap="round"/>
+  <path d="M-22 -24Q-3 -42 18 -25" fill="none" stroke="#f8d5df" stroke-width="5" stroke-linecap="round"/>
+ </g>
+ <g id="leaf"><path d="M0 0C-38 -9 -52 -42 -55 -68C-20 -66 8 -43 0 0Z" fill="#496b4d" stroke="#78916a" stroke-width="2"/><path d="M0 0L-43 -57" stroke="#a4b18a" fill="none" stroke-width="2"/></g>
+</defs>
+<!-- foliage -->
+<g opacity=".98">
+ <use href="#leaf" transform="translate(290 390) rotate(-65) scale(1.15)"/>
+ <use href="#leaf" transform="translate(340 390) rotate(25) scale(1.1)"/>
+ <use href="#leaf" transform="translate(240 400) rotate(-115)"/>
+ <use href="#leaf" transform="translate(370 400) rotate(55)"/>
+ <use href="#leaf" transform="translate(300 360) rotate(-5) scale(.9)"/>
+ <use href="#leaf" transform="translate(210 420) rotate(-145) scale(.8)"/>
+ <use href="#leaf" transform="translate(400 420) rotate(80) scale(.8)"/>
+</g>
+<!-- bouquet stems -->
+<g stroke="#54734e" stroke-width="5" fill="none"><path d="M300 340L300 510M240 320L290 510M365 330L315 510M180 365L280 510M420 360L320 510"/></g>
+<!-- flowers back to front -->
+<g class="flower"><use href="#lilyflower" transform="translate(190 260) rotate(-25) scale(.83)"/></g>
+<g class="flower"><use href="#lilyflower" transform="translate(405 260) rotate(22) scale(.86)"/></g>
+<g class="flower"><use href="#roseflower" transform="translate(295 220) scale(1.02)"/></g>
+<g class="flower"><use href="#roseflower" transform="translate(130 355) scale(.82)"/></g>
+<g class="flower"><use href="#roseflower" transform="translate(465 355) scale(.82)"/></g>
+<g class="flower"><use href="#lilyflower" transform="translate(285 340) rotate(5) scale(.88)"/></g>
+<g class="flower"><use href="#roseflower" transform="translate(220 390) scale(.82)"/></g>
+<g class="flower"><use href="#roseflower" transform="translate(365 390) scale(.85)"/></g>
+<!-- paper wrap -->
+<path d="M92 355Q170 420 300 430Q430 420 508 355L390 600Q300 650 210 600Z" fill="url(#wrap)" stroke="#f5c5d5" stroke-width="3"/>
+<path d="M92 355Q190 450 300 430Q410 450 508 355L455 460Q300 515 145 460Z" fill="#f0b4c9" opacity=".7"/>
+<path d="M145 460Q300 520 455 460L390 600Q300 640 210 600Z" fill="#c987a2" opacity=".48"/>
+<path d="M300 430L300 625M150 430L240 610M450 430L360 610" stroke="#f9d8e3" stroke-width="3" opacity=".55" fill="none"/>
+<!-- ribbon -->
+<path d="M270 520C225 478 205 510 230 540C250 557 278 540 300 530C322 540 350 557 370 540C395 510 375 478 330 520L300 540Z" fill="#f7dce5" stroke="#d38aa7" stroke-width="3"/>
+<circle cx="300" cy="535" r="17" fill="#f9e4eb" stroke="#cf89a4" stroke-width="3"/>
+<path d="M291 548L270 620L300 602L315 630L310 548" fill="#f4cfdb" stroke="#d18aa5" stroke-width="3"/>
+</svg>
+</div>
+<div class="caption">just for you ♡</div>
+</main>
+</body>
+</html>
